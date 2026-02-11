@@ -35,11 +35,26 @@ public:
 		if (carry != 0) result.push_back(carry);
 		return big_integer(result);
 	}
+	big_integer operator*(const int& mul) const {
+		vector<int> result;
+		int carry = 0;
+		int max_size = this->digit.size();
+		for (int i = 0; i < max_size; ++i) {
+			int a_digit = this->digit[i];
+			int sum = a_digit * mul + carry;
+			result.push_back(sum % 10);
+			carry = sum / 10;
+		}
+		if (carry != 0) result.push_back(carry);
+		return big_integer(result);
+	}
 };
 int main() {
 	auto number1 = big_integer("114575");
 	auto number2 = big_integer("78524");
 	auto result = number1 + number2;
-	std::cout << result; // 193099
+	std::cout << result << endl; // 193099
+	auto result_2 = number1 * 3;
+	std::cout << result_2 << endl;
 	return 0;
 }
